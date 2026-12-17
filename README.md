@@ -53,6 +53,43 @@ Si el corpus o los índices faltaran:
 npm run indices    # reconstruye busqueda.json, textos.json y cobertura.json
 ```
 
+## 📥 Descargar el paquete ya armado (desde el repositorio)
+
+El repositorio trae la entrega completa **dividida en 4 partes** en
+`dist/entrega/` (un solo archivo de 74 MB no entra en el alojamiento):
+
+| Parte | Archivo | Tamaño |
+|---|---|---|
+| 1 | `.001juez-ley-uy-completo_2.zip` | 20,9 MB |
+| 2 | `.002juez-ley-uy-completo_2.zip` | 20,9 MB |
+| 3 | `.003juez-ley-uy-completo_2.zip` | 20,9 MB |
+| 4 | `004juez-ley-uy-completo_2.zip` | 10,9 MB |
+
+⚠️ Los tres primeros **empiezan con punto**: si tu sistema los oculta, activá
+«mostrar archivos ocultos». Descargá las 4 en la misma carpeta y unilas **en
+orden**:
+
+```bat
+copy /b .001juez-ley-uy-completo_2.zip + .002juez-ley-uy-completo_2.zip + .003juez-ley-uy-completo_2.zip + 004juez-ley-uy-completo_2.zip juez-ley-uy.zip
+```
+
+En Linux / macOS:
+
+```bash
+cat .001juez-ley-uy-completo_2.zip .002juez-ley-uy-completo_2.zip \
+    .003juez-ley-uy-completo_2.zip 004juez-ley-uy-completo_2.zip > juez-ley-uy.zip
+```
+
+Al abrir ese ZIP aparece **`juez-ley-uy-completo.zip`**: descomprimilo y ya
+tenés la app con las 6.510 leyes, los índices y el OCR. Después:
+
+```bash
+npm install      # en una máquina nueva: el paquete viaja sin node_modules
+npm start        # http://127.0.0.1:4100/
+```
+
+Desde esa misma carpeta se genera el instalador con `npm run instalador`.
+
 ## 📦 Instalador de Windows (.exe)
 
 Un solo archivo que instala todo y queda listo sin internet ni Node aparte:
