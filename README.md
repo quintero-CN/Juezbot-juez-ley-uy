@@ -141,6 +141,24 @@ esta app es que las apoya en artículos reales y que podés abrir la ley citada.
 El OCR puede confundir caracteres (siempre avisa que la imagen se leyó con
 OCR): revisá el texto si el documento es crítico.
 
+## 📸 Capturas
+
+| | | |
+|---|---|---|
+| **🤖 Interfaz de chat** | **💬 Chat en funcionamiento** | **📎 Adjuntos y OCR** |
+| <img src="assets/capturas-reducidas/captura-20261217-033344.png" width="400" alt="Interfaz de chat"> | <img src="assets/capturas-reducidas/captura-20261217-033422.png" width="400" alt="Chat en funcionamiento"> | <img src="assets/capturas-reducidas/captura-20261217-033529.png" width="400" alt="Adjuntos y OCR"> |
+| Selector de proveedores y panel de configuración | Consulta legal con respuesta del modelo GLM | Botón para subir documentos y reconocimiento de texto |
+| [Ver original](assets/subidas/captura-20261217-033344.png) | [Ver original](assets/subidas/captura-20261217-033422.png) | [Ver original](assets/subidas/captura-20261217-033529.png) |
+
+| **⚙️ Instalador .exe** |
+|---|
+| <img src="assets/capturas-reducidas/captura-20261217-033602.png" width="400" alt="Instalador .exe"> |
+| Instalador con todas las leyes y dependencias incluidas |
+| [Ver original](assets/subidas/captura-20261217-033602.png) |
+
+**📋 Galería completa**: [Ver todas las capturas reducidas](assets/capturas-reducidas/index.html)  
+*Las imágenes anteriores están reducidas a 800x450 para ahorrar espacio. Haz clic en "Ver original" para verlas en tamaño completo (1366x768).*
+
 ## 📄 Licencia
 
 MIT © Mario Nicolás Quintero, Montevideo, Uruguay.
