@@ -1,0 +1,39 @@
+{
+  "cobertura": [
+    {
+      "id": "ley-1",
+      "titulo": "Ley de Constitución",
+      "url": "http://www.poderjudicial.gub.uy/leyes/ley-1.txt",
+      "fecha": "1830-07-06",
+      "cobertura": "completa"
+    },
+    {
+      "id": "ley-2",
+      "titulo": "Código Civil",
+      "url": "http://www.poderjudicial.gub.uy/leyes/ley-2.txt",
+      "fecha": "1867-07-20",
+      "cobertura": "completa"
+    },
+    {
+      "id": "ley-3",
+      "titulo": "Código Penal",
+      "url": "http://www.poderjudicial.gub.uy/leyes/ley-3.txt",
+      "fecha": "1997-01-27",
+      "cobertura": "completa"
+    },
+    {
+      "id": "ley-4",
+      "titulo": "Código Procesal Penal",
+      "url": "http://www.poderjudicial.gub.uy/leyes/ley-4.txt",
+      "fecha": "2004-01-14",
+      "cobertura": "completa"
+    },
+    {
+      "id": "ley-5",
+      "titulo": "Código de Comercio",
+      "url": "http://www.poderjudicial.gub.uy/leyes/ley-5.txt",
+      "fecha": "1997-01-27",
+      "cobertura": "completa"
+    }
+  ]
+}

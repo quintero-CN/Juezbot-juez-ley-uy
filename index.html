@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0f172a">
+    <title>DERECHO/JURISPRUDENCIA-UY · v1.2.1</title>
+    <meta name="description" content="Asistente jurídico para consultar normativa uruguaya: baremo, leyes y jurisprudencia. (Montevideo, Uruguay).">
+    <meta name="author" content="Derecho/Jurisprudencia-UY">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_UY">
+    <meta property="og:title" content="Juez Ley UY — chat legal con la normativa uruguaya">
+    <meta property="og:description" content="Chat legal con 6.510 leyes uruguayas indexadas, búsqueda en el corpus y lectura de documentos (Word, PDF, planillas, ZIP e imágenes con OCR).">
+    <meta property="og:image" content="assets/icono-balanza-256.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Tras actualizar la app el navegador no debe reusar una copia vieja del HTML -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <link rel="icon" type="image/png" href="assets/icono-balanza-256.png">
+    <link rel="icon" type="image/svg+xml" href="assets/icono-balanza.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ancho-completo">
+    <header>
+        <div class="header-top">
+            <div class="marca">
+                <svg class="balanza" viewBox="0 0 64 64" role="img" aria-label="Balanza de la justicia" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="32" y1="10" x2="32" y2="50"/>
+                        <line x1="12" y1="18" x2="52" y2="18"/>
+                        <circle cx="32" cy="8" r="3"/>
+                        <path d="M12 18 L6 32 A7 7 0 0 0 18 32 Z"/>
+                        <path d="M52 18 L46 32 A7 7 0 0 0 58 32 Z"/>
+                        <line x1="22" y1="50" x2="42" y2="50"/>
+                        <line x1="18" y1="56" x2="46" y2="56"/>
+                    </g>
+                </svg>
+                <div class="marca-texto">
+                    <h1>DERECHO/JURISPRUDENCIA-UY</h1>
+                    <p class="subtitulo">Tribunal Virtual Uruguay · Chat legal sobre normativa IMPO</p>
+                </div>
+            </div>
+        </div>
+        <nav id="menu" aria-label="Secciones de la aplicación">
+            <a href="#chat-container" data-target="chat-container" class="active">Chat con la Ley</a>
+            <a href="#baremo-section" data-target="baremo-section">Baremo y Normas</a>
+            <a href="#cobertura-section" data-target="cobertura-section">Cobertura IMPO</a>
+            <a href="#historial-section" data-target="historial-section">Historial.md</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="chat-container" aria-label="Chat con la Ley">
+            <div class="chat-head">
+                <h2>Asistente de Jurisprudencia y Casos</h2>
+                <div class="chat-head-right">
+                    <button id="btn-config" type="button" class="btn-config" aria-expanded="false" aria-controls="ai-panel" aria-haspopup="true">
+                        🔑 Proveedores y API Key
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel único del selector de proveedor: debajo de la cabecera del chat -->
+            <div class="ai-panel" id="ai-panel" hidden aria-label="Configuración del proveedor de IA">
+                <div class="ai-panel-head">
+                    <h3>Proveedor de IA</h3>
+                    <button id="btn-cerrar-panel" class="cerrar-panel" type="button" aria-label="Cerrar panel de proveedores">×</button>
+                </div>
+
+                <div class="ai-fila">
+                    <div class="ai-campo">
+                        <label for="ai-provider">Proveedor</label>
+                        <select id="ai-provider" aria-label="Proveedor de IA"></select>
+                    </div>
+                    <div class="ai-campo">
+                        <label for="ai-model">Modelo</label>
+                        <select id="ai-model" aria-label="Modelo"></select>
+                    </div>
+                </div>
+
+                <div class="model-row">
+                    <button id="btn-modelos" type="button" class="btn-mini">🔄 Actualizar modelos</button>
+                    <p id="modelos-estado" class="hint" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="ai-campo">
+                    <label for="api-key-input" id="api-key-label">API Key</label>
+                    <div class="clave-fila">
+                        <input type="password" id="api-key-input" placeholder="Ingresa tu API key" aria-label="API Key" autocomplete="off" spellcheck="false">
+                        <button id="btn-ver-clave" type="button" class="btn-mini" aria-label="Mostrar u ocultar la API Key" aria-pressed="false" title="Mostrar u ocultar la clave">👁</button>
+                    </div>
+                    <p id="api-key-hint" class="hint"></p>
+                    <div id="clave-link"></div>
+                </div>
+
+                <details class="ai-avanzado">
+                    <summary>Avanzado: URL base del endpoint</summary>
+                    <label for="ai-base">URL base</label>
+                    <input type="text" id="ai-base" placeholder="https://mi-endpoint/v1" autocomplete="off" spellcheck="false" aria-label="URL base del endpoint">
+                    <p id="base-hint" class="hint"></p>
+                </details>
+
+                <div class="ai-acciones">
+                    <button id="btn-guardar-config" type="button">Guardar</button>
+                    <button id="btn-probar-ia" type="button" class="secundario">Probar conexión</button>
+                </div>
+            </div>
+
+            <p id="motor-estado" class="estado-motor" role="status" aria-live="polite">Motor activo: índice IMPO local.</p>
+            <div id="servidor-estado" class="servidor-estado" role="status" aria-live="polite"></div>
+            <p id="rag-estado" class="hint" role="status" aria-live="polite">Comprobando el índice IMPO…</p>
+
+            <details class="ctx-box">
+                <summary>Contexto legal adicional (opcional)</summary>
+                <label for="ley-contexto" class="sr-only">Contexto legal adicional</label>
+                <textarea id="ley-contexto" placeholder="Pega aquí el texto de una norma, un contrato o un expediente que quieras que se tenga en cuenta…"></textarea>
+            </details>
+
+            <div class="actions">
+                <button id="btn-limpiar-chat" type="button" class="btn-mini">🧹 Limpiar chat</button>
+                <button id="btn-detener-tts" type="button" class="btn-mini">⏹ Detener lectura</button>
+                <span class="tts-info">Voz: <span id="tts-voz">—</span></span>
+            </div>
+
+            <div id="chat-output" role="log" aria-live="polite" aria-label="Conversación">
+                <div class="msg system">Sistema listo. Escribe tu consulta legal y pulsa «Preguntar».</div>
+            </div>
+
+            <div id="adjuntos-lista" class="adjuntos-lista" aria-live="polite" aria-label="Archivos adjuntos" hidden></div>
+
+            <div class="chat-input">
+                <textarea id="chat-input" placeholder="Describe tu caso legal o pregunta sobre normativa uruguaya…" aria-label="Tu consulta legal"></textarea>
+                <div class="chat-input-botones">
+                    <button id="chat-adjuntar" type="button" class="btn-adjuntar" aria-label="Adjuntar un archivo" title="Adjuntar texto, PDF, Word, Excel, ZIP o una imagen/foto/escaneo" aria-haspopup="dialog">📎 Adjuntar</button>
+                    <input type="file" id="chat-file" hidden multiple accept=".txt,.md,.markdown,.csv,.tsv,.json,.xml,.html,.htm,.rtf,.log,.yml,.yaml,.ini,.sql,.srt,.vtt,.tex,.js,.ts,.py,.css,.pdf,.docx,.odt,.xlsx,.zip,.png,.jpg,.jpeg,.bmp,.tif,.tiff,.webp,.gif,text/*,image/*,application/pdf,application/rtf,application/zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text">
+                    <button id="send-btn" type="button">Preguntar</button>
+                </div>
+            </div>
+            <p id="adjuntos-ayuda" class="hint adjuntos-ayuda">
+                📎 Adjunta texto, RTF, PDF, Word (.docx), Excel (.xlsx), OpenDocument (.odt), ZIP con documentos dentro o <strong>imágenes (foto, captura o escaneo: PNG, JPG, WEBP, BMP, TIFF, GIF)</strong>: las imágenes se leen con el motor OCR local y se pasan como texto, así las entiende cualquier modelo (hasta 8 MB cada uno). También podés arrastrarlos y soltarlos sobre el chat.
+            </p>
+
+            <details class="aviso-legal">
+                <summary>Aviso: esta herramienta no reemplaza el asesoramiento de un abogado</summary>
+                <p>Las respuestas se apoyan en el índice de normativa IMPO y en el proveedor de IA que elijas. Verificá siempre la vigencia de la norma en la fuente oficial antes de actuar.</p>
+            </details>
+        </section>
+
+        <section id="baremo-section" hidden aria-label="Baremo y Normas">
+            <h2>Baremo y Normas</h2>
+            <div class="ley-container">
+                <div class="ley">
+                    <h3>Baremo de Accidentes de Trabajo</h3>
+                    <p>Decreto Ley N° 15.198 de 1983</p>
+                    <p>Establece las indemnizaciones por accidentes de trabajo y enfermedades profesionales.</p>
+                </div>
+                <div class="ley">
+                    <h3>Ley General de Riesgos del Trabajo</h3>
+                    <p>Ley N° 18.297 de 2008</p>
+                    <p>Regula el sistema de riesgos del trabajo en Uruguay.</p>
+                </div>
+                <div class="ley">
+                    <h3>Código Civil Uruguayo</h3>
+                    <p>Ley N° 15.922 de 1983</p>
+                    <p>Normativa general sobre derechos y obligaciones civiles.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cobertura-section" hidden aria-label="Cobertura IMPO">
+            <h2>Cobertura IMPO</h2>
+
+            <div id="cobertura-resumen" class="cobertura-resumen" aria-label="Resumen del índice"></div>
+
+            <div class="filtro-leyes">
+                <label for="filtro-leyes" class="sr-only">Filtrar leyes por título</label>
+                <input type="search" id="filtro-leyes" placeholder="Filtrar leyes por título o número…" aria-label="Filtrar leyes">
+            </div>
+            <div id="cobertura-lista" class="cobertura-lista" aria-label="Listado de leyes indexadas"></div>
+
+            <h3 class="subtitulo-seccion">Buscar un artículo en el índice</h3>
+            <div class="acciones-busqueda">
+                <label for="buscar-ley-input" class="sr-only">Buscar artículo en el índice IMPO</label>
+                <input type="search" id="buscar-ley-input" placeholder="Ej.: hurto, despido, licencia maternal…" aria-label="Buscar artículo en el índice IMPO">
+                <button id="btn-buscar-ley" type="button">Buscar</button>
+            </div>
+            <div id="buscar-ley-resultados" aria-live="polite"></div>
+        </section>
+
+        <section id="historial-section" hidden aria-label="Historial de consultas">
+            <h2>Historial.md</h2>
+            <div class="actions">
+                <button id="btn-descargar-historial" type="button" class="btn-mini">⬇ Descargar Historial.md</button>
+                <button id="btn-borrar-historial" type="button" class="btn-mini btn-danger-soft">🗑 Borrar todo</button>
+            </div>
+            <div id="historial-lista" class="historial-lista"></div>
+            <pre id="historial-texto" hidden></pre>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>Creado por <strong>Mario Nicolás Quintero</strong> · Montevideo, Uruguay · Normativa: IMPO (impo.com.uy)</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

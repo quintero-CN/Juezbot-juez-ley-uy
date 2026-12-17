@@ -1,0 +1,33 @@
+Ley N° 17761
+============
+
+Artículo 1 Créase la Unidad Indexada (UI) la que tendrá un valor de $ 1,2841 (pesos uruguayos uno con dos mil ochocientos cuarenta y un 
+diezmilésimos), al día 1º de agosto de 2003.
+
+Artículo 2 A partir de esa fecha la UI variará diariamente hasta acumular la 
+misma variación que haya acumulado el Indice de Precios al Consumo 
+durante el mes inmediato anterior, de conformidad con la siguiente fórmula:
+
+1. Entre los días 1 y 5 del mes de setiembre de 2003, la Unidad 
+ Indexada será ajustada sobre la base del mismo coeficiente diario 
+ aplicado durante el mes de agosto de 2003.
+2. A partir del 6 de setiembre de 2003, la Unidad Indexada será 
+ calculada de acuerdo a la siguiente fórmula:
+
+ d+DM-1-5
+ --------
+ DM-1
+
+UId,M = UI5,M-1 IPCM-2 para todo 1 (*)Notas:Ver en esta norma, artículo: 4.
+ 
+ Referencias al artículo
+
+Artículo 3 Declárase que las obligaciones contraídas con Unidades Indexadas (UI) 
+como unidad de cuenta, se regirán por las disposiciones de la presente 
+ley.
+
+Artículo 4 El Instituto Nacional de Estadística se encargará de todo lo relativo 
+a la administración de la nueva unidad de cuenta y dará publicidad al valor diario de la UI que resulte de aplicar la metodología indicada en 
+el artículo 2º de la presente ley.BATLLE - ISAAC ALFIE
+ 
+ Ayuda

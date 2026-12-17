@@ -1,0 +1,46 @@
+{
+  "name": "juez-ley-uy",
+  "version": "1.2.1",
+  "description": "DERECHO/JURISPRUDENCIA-UY · Tribunal Virtual Uruguay — asistente jurídico sobre normativa IMPO (codigo + corpus + index + puente con proveedores de IA).",
+  "type": "module",
+  "main": "server.js",
+  "license": "MIT",
+  "author": "Mario Nicolás Quintero",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "node scripts/verificar-build.mjs",
+    "validar": "node verificar.js",
+    "test": "node scripts/probar-servidor.cjs",
+    "probar": "node scripts/probar-servidor.cjs",
+    "cierre": "node scripts/probar-cierre.mjs",
+    "chat": "node scripts/probar-chat.mjs",
+    "adjuntos": "node scripts/probar-adjuntos.mjs",
+    "contrato": "node scripts/verificar-contrato.mjs",
+    "ocr": "node scripts/probar-ocr.mjs",
+    "ocr:instalar": "node scripts/instalar-ocr.mjs",
+    "indices": "node scripts/construir-indice-busqueda.mjs",
+    "leyes:reindexar": "node scripts/reindexar-todo.mjs",
+    "leyes:cobertura": "node scripts/cobertura.mjs",
+    "dist": "node scripts/empaquetar.mjs",
+    "instalador": "node scripts/instalador.mjs",
+    "instalador:probar": "node scripts/verificar-instalador.mjs",
+    "exe": "node scripts/instalador.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.6.0",
+    "multer": "^1.4.5-lts.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jpeg-js": "^0.4.4",
+    "nodemon": "^3.0.1"
+  }
+}

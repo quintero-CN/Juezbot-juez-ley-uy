@@ -1,0 +1,29 @@
+# Dependencias y artefactos de compilación (se instalan/arman con npm)
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Temporales de trabajo y scripts con prefijo "_"
+scripts/_*
+*.tmp
+*.bak
+
+# Basura del sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Cachés locales del IDE / cerebro
+.cache/
+.vscode/
+.idea/
+.cerebro-db/
+.cerebro-papelera/
+.mcp-descargas/
+
+# Configuración local que no debe viajar
+.env
+.env.*
+cn-proyecto.json
+.cn-proyecto.json
