@@ -1028,3 +1028,124 @@ section::-webkit-scrollbar-thumb,
     flex: 0 0 auto;
     margin: 0;
 }
+
+
+/* ---------------------------------------------------------------- Capturas
+   Miniaturas medianas (800x450) que se amplían a la original en un <dialog>.
+   La grilla envuelve sola: nunca hay scroll horizontal en un renglón. */
+.capturas-ayuda {
+    margin: 0 0 .9rem;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+.capturas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: .9rem;
+}
+
+.captura {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--border-suave);
+    border-radius: var(--radio);
+    overflow: hidden;
+    transition: border-color .15s ease, transform .15s ease;
+}
+
+.captura:hover,
+.captura:focus-within {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.captura a {
+    display: block;
+    line-height: 0;
+}
+
+.captura img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+    background: var(--card-2);
+}
+
+.captura figcaption {
+    padding: .5rem .7rem .6rem;
+    font-size: .86rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+/* Visor: la imagen original, centrada y con tope de alto para no desbordar. */
+.captura-dialog {
+    position: relative;
+    padding: .5rem;
+    max-width: 96vw;
+    max-height: 94vh;
+    border: 1px solid var(--border);
+    border-radius: var(--radio);
+    background: var(--card-2);
+    color: var(--text);
+    overflow: auto;
+}
+
+.captura-dialog::backdrop {
+    background: rgba(3, 7, 18, .84);
+}
+
+.captura-dialog img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 94vw;
+    max-height: 80vh;
+    border-radius: 6px;
+    margin: 0 auto;
+}
+
+.captura-dialog p {
+    margin: .5rem .4rem .2rem;
+    font-size: .9rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.captura-cerrar {
+    position: absolute;
+    top: .4rem;
+    right: .5rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card-3);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.captura-cerrar:hover,
+.captura-cerrar:focus-visible {
+    background: var(--accent-fuerte);
+    border-color: var(--accent);
+}
+
+@media (max-width: 720px) {
+    .capturas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: .6rem;
+    }
+
+    .captura figcaption {
+        font-size: .78rem;
+    }
+}

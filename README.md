@@ -193,8 +193,10 @@ OCR): revisá el texto si el documento es crítico.
 | Instalador con todas las leyes y dependencias incluidas |
 | [Ver original](assets/subidas/captura-20261217-033602.png) |
 
-**📋 Galería completa**: [Ver todas las capturas reducidas](assets/capturas-reducidas/index.html)  
-*Las imágenes anteriores están reducidas a 800x450 para ahorrar espacio. Haz clic en "Ver original" para verlas en tamaño completo (1366x768).*
+**📋 Galería completa**: [Ver todas las capturas (26)](assets/capturas-reducidas/index.html)  
+*Las imágenes están reducidas a 800x450 para ahorrar espacio; hacé clic en "Ver original" para verlas en 1366x768.*
+
+**Dentro de la app**: la pestaña **«Capturas»** del menú muestra la galería completa embebida (miniaturas medianas); al hacer clic en una se abre en grande en un visor sin salir de la aplicación. Se regeneran con `npm run capturas` (lee `assets/subidas/` y escribe las reducidas + la galería).
 
 ## 📄 Licencia
 

@@ -22,6 +22,7 @@
     "contrato": "node scripts/verificar-contrato.mjs",
     "ocr": "node scripts/probar-ocr.mjs",
     "ocr:instalar": "node scripts/instalar-ocr.mjs",
+    "capturas": "node scripts/reducir-capturas.mjs",
     "indices": "node scripts/construir-indice-busqueda.mjs",
     "leyes:reindexar": "node scripts/reindexar-todo.mjs",
     "leyes:cobertura": "node scripts/cobertura.mjs",
